@@ -1,4 +1,4 @@
-import axios from 'axios';
+import api from '../../api';
 const { createSlice } = require('@reduxjs/toolkit');
 
 
@@ -51,7 +51,7 @@ export function fetchDetails(id) {
         
         try {
             dispatch(productDetailRequest());
-            const { data } = await axios.get(`/api/products/${id}`)
+            const { data } = await api.get(`/api/products/${id}`)
             dispatch(productDetailSuccess(data));
     
         } catch (error) {

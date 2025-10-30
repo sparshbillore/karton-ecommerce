@@ -1,4 +1,4 @@
-import axios from 'axios';
+import api from '../../api';
 const { createSlice, createAsyncThunk } = require('@reduxjs/toolkit');
 
 
@@ -43,7 +43,7 @@ export const createProductReview = createAsyncThunk('products/createProductRevie
             }
         }
 
-        const { data } = await axios.post(
+        const { data } = await api.post(
             `/api/products/${args.productId}/reviews/`,
             args.review,
             config

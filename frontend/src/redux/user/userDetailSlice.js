@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../api";
 const { createSlice, createAsyncThunk } = require("@reduxjs/toolkit");
 
 const userDetailSlice = createSlice({
@@ -49,7 +49,7 @@ export const fetchUserDetails = createAsyncThunk('user/userDetails', async(arg, 
         },
       };
   
-      const { data } = await axios.get(`/api/users/profile/`, config);
+      const { data } = await api.get(`/api/users/profile/`, config);
 
       thunkAPI.dispatch(userDetailSuccess(data))
 

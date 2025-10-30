@@ -127,7 +127,6 @@ TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [
-            os.path.join(BASE_DIR , 'frontend/build')
         ],
         'APP_DIRS': True,
         'OPTIONS': {
@@ -233,7 +232,7 @@ if USE_S3:
         'CacheControl': 'max-age=86400',
     }
     
-    # S3 static settings
+    # S3 static settings (backend static only; React build served separately)
     STATICFILES_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
     STATIC_URL = f'https://{AWS_S3_CUSTOM_DOMAIN}/static/'
     
@@ -241,9 +240,9 @@ if USE_S3:
     DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
     MEDIA_URL = f'https://{AWS_S3_CUSTOM_DOMAIN}/media/'
     
-    # Static files directories - only frontend build for S3
+    # Static files directories (no React build here)
     STATICFILES_DIRS = [
-        BASE_DIR / 'frontend/build/static'
+        BASE_DIR / 'static'
     ]
     
     # Media root for S3 - virtual paths
@@ -256,8 +255,7 @@ else:
     MEDIA_URL = '/images/'
 
     STATICFILES_DIRS = [
-        BASE_DIR / 'static',
-        BASE_DIR / 'frontend/build/static'
+        BASE_DIR / 'static'
     ]
 
     MEDIA_ROOT = BASE_DIR / 'static/images'

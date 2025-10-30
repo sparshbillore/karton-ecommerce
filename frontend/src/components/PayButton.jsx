@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../api";
 import { useSelector } from "react-redux";
 import { Button } from "react-bootstrap";
 
@@ -16,8 +16,8 @@ const PayButton = ({ order }) => {
         }
     }
 
-    axios
-      .post('http://localhost:8000/checkout/create-checkout-session/', {
+    api
+      .post('/checkout/create-checkout-session/', {
         orderItems : orderItems,
         userId: userInfo._id,
       },

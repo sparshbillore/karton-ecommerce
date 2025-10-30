@@ -1,4 +1,4 @@
-import axios from 'axios';
+import api from '../../api';
 import { clearCartItems } from '../cart/cartSlice';
 const { createSlice, createAsyncThunk } = require('@reduxjs/toolkit');
 
@@ -64,7 +64,7 @@ export const createOrder = createAsyncThunk('orders/createOrder', async (order, 
             }
         }
 
-        const { data } = await axios.post(
+        const { data } = await api.post(
             `/api/orders/add/`,
             order,
             config

@@ -1,4 +1,4 @@
-import axios from 'axios';
+import api from '../../api';
 const { createSlice, createAsyncThunk } = require('@reduxjs/toolkit');
 
 
@@ -60,7 +60,7 @@ export const payOrder = createAsyncThunk('orders/payOrder', async (attr,thunkAPI
             }
         }      
 
-        const { data } = await axios.put(
+        const { data } = await api.put(
             `/api/orders/${attr.id}/pay/`,
             attr.paymentResult,
             config
