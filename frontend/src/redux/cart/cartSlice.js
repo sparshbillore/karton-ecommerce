@@ -1,4 +1,4 @@
-import axios from 'axios';
+import api from '../../api';
 const { createSlice } = require('@reduxjs/toolkit');
 
 
@@ -54,7 +54,7 @@ export default cartSlice.reducer;
 
 export function addToCart(id, qty) {
     return async function (dispatch, getState) {
-        const { data } = await axios.get(`/api/products/${id}`)
+        const { data } = await api.get(`/api/products/${id}`)
         dispatch(cartAddItem({
             product: data._id,
             name: data.name,

@@ -1,4 +1,4 @@
-import axios from 'axios';
+import api from '../../api';
 import { loginuser } from './userLoginSlice';
 const { createSlice, createAsyncThunk } = require('@reduxjs/toolkit');
 
@@ -64,7 +64,7 @@ export const updateUserProfile = createAsyncThunk('user/userUpdateProfile', asyn
             }
         }
 
-        const { data } = await axios.put(
+        const { data } = await api.put(
             `/api/users/profile/`,
             user,
             config

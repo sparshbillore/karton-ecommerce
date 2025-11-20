@@ -181,11 +181,13 @@ function OrderScreen() {
                 </Row>
               </ListGroup.Item>
 
-              <ListGroup.Item>
-                <Row>
-                    <PayButton order={order}/>
-                </Row>
-              </ListGroup.Item>
+              {!order.isPaid && (
+                <ListGroup.Item>
+                  <Row>
+                    <PayButton order={order} />
+                  </Row>
+                </ListGroup.Item>
+              )}
 
               {/* {!order.isPaid && (
                                         <ListGroup.Item>

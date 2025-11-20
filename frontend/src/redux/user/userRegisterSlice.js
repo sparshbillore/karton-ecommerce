@@ -1,5 +1,5 @@
 import { login } from './userLoginSlice';
-import axios from 'axios';
+import api from '../../api';
 const { createSlice } = require('@reduxjs/toolkit');
 
 
@@ -51,7 +51,7 @@ export const register = (name , email, password) => async (dispatch) => {
             }
         }
 
-        const { data } = await axios.post(
+        const { data } = await api.post(
             '/api/users/register/',
             { 'name': name, 'email': email, 'password': password },
             config

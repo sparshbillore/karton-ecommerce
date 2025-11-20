@@ -1,4 +1,4 @@
-import axios from 'axios';
+import api from '../../api';
 const { createSlice, createAsyncThunk } = require('@reduxjs/toolkit');
 
 const orderListMy = createSlice({
@@ -50,7 +50,7 @@ export const listMyOrders = createAsyncThunk('orders/listMyOrders', async (arg ,
             }
         }
 
-         const { data } = await axios.get(
+         const { data } = await api.get(
             '/api/orders/myorders/',
             config
         )

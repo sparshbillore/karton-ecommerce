@@ -1,4 +1,4 @@
-import axios from 'axios';
+import api from '../../api';
 import { orderListMyReset } from '../orders/orderListMySlice';
 const { createSlice } = require('@reduxjs/toolkit');
 
@@ -53,7 +53,7 @@ export const login = (email, password) => async (dispatch) => {
             }
         }
 
-        const { data } = await axios.post(
+        const { data } = await api.post(
             '/api/users/login/',
             { 'username': email, 'password': password },
             config
