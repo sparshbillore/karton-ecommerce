@@ -277,10 +277,18 @@ STRIPE_PUBLIC_KEY = env('STRIPE_PUBLIC_KEY', default='')
 
 STRIPE_WEBHOOK_SECRET = env('STRIPE_WEBHOOK_SECRET', default='')
 
+STRIPE_CURRENCY = env('STRIPE_CURRENCY', default='usd')
 
 
-CHECKOUT_SUCCESS_URL = env('CHECKOUT_SUCCESS_URL', default='http://localhost:3000/checkout/success/')
-CHECKOUT_FAILED_URL = env('CHECKOUT_FAILED_URL', default='http://localhost:3000/checkout/failed/')
+
+CHECKOUT_SUCCESS_URL = env(
+    'CHECKOUT_SUCCESS_URL',
+    default='http://localhost:3000/#/checkout/success'
+)
+CHECKOUT_FAILED_URL = env(
+    'CHECKOUT_FAILED_URL',
+    default='http://localhost:3000/#/checkout/failed'
+)
 
 
 if os.getcwd() == '/app':

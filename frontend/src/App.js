@@ -15,6 +15,7 @@ import PaymentScreen from "./screens/PaymentScreen";
 import PlaceOrderScreen from "./screens/PlaceOrderScreen";
 import OrderScreen from "./screens/OrderScreen";
 import CheckoutSuccess from "./screens/CheckoutSuccess";
+import CheckoutFailed from "./screens/CheckoutFailed";
 
 const stripe_key = process.env.REACT_APP_STRIPE
 const stripePromise = loadStripe(stripe_key)
@@ -39,8 +40,7 @@ function App() {
               <Route path='/placeOrder' element={<PlaceOrderScreen />} />
               <Route  path="/order/:id" element={<OrderScreen />}></Route>
               <Route path="/checkout/success" element={<CheckoutSuccess />}></Route>
-
-              
+              <Route path="/checkout/failed" element={<CheckoutFailed />}></Route>
             </Routes>
           </Container>
         </main> 
